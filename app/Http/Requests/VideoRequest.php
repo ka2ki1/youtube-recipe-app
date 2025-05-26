@@ -28,4 +28,15 @@ class VideoRequest extends FormRequest
             'is_public' => 'nullable|boolean',
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'title.required' => 'タイトルは必須です。',
+            'title.string' => 'タイトルは文字列で入力してください。',
+            'title.max' => 'タイトルは255字以内で入力してください。',
+            'youtube_url.required' => 'YoutubeのURLは必須です。',
+            'youtube_url.url' => '正しいURL形式で入力してください。',
+        ];
+    }
 }

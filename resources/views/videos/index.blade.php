@@ -22,7 +22,7 @@
 
     @if($videos->count())
         @foreach($videos as $video)
-            <div class="mb-8 border-b pb-4">
+        <div class="mb-8 border-b-2 border-gray-300 pb-4">
                 <h2 class="text-xl font-semibold">{{ $video->title }}</h2>
                 <p class="text-gray-700">{{ $video->description }}</p>
 
@@ -46,7 +46,7 @@
                 <!-- 編集・削除ボタン -->
                 <div class="mt-4 flex items-center space-x-4">
                     <a href="{{ route('videos.edit', $video->id) }}"
-                       class="inline-block bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded">
+                       class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-1 px-3 rounded">
                         編集
                     </a>
 
@@ -54,9 +54,10 @@
                           onsubmit="return confirm('本当に削除しますか？');">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="text-red-500 hover:underline">
-                            削除
-                        </button>
+                        <button type="submit"
+        class="text-red-600 border border-red-600 hover:bg-red-600 hover:text-white font-semibold py-2 px-4 rounded transition duration-200">
+    削除
+</button>
                     </form>
                 </div>
             </div>

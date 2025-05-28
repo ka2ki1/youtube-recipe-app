@@ -12,4 +12,9 @@ class Video extends Model
         'youtube_url',
         'user_id',
     ];
+
+    public function likedByUsers()
+    {
+        return $this->belongsToMany(User::class, 'likes')->withTimestamps();
+    }
 }

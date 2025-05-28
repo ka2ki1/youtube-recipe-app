@@ -60,6 +60,14 @@
 </button>
                     </form>
                 </div>
+                <!-- ✅ ここに「お気に入り」ボタン -->
+<form method="POST" action="{{ route('videos.like', $video->id) }}" class="mt-2">
+    @csrf
+    <button type="submit"
+        class="bg-pink-500 hover:bg-pink-600 text-white font-semibold py-1 px-4 rounded">
+        {{ auth()->user()->likedVideos()->where('video_id', $video->id)->exists() ? 'お気に入り解除' : 'お気に入り' }}
+    </button>
+</form>
             </div>
         @endforeach
     @else

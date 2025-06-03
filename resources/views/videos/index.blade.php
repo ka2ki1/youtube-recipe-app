@@ -4,6 +4,12 @@
 <div class="container mx-auto px-4 py-6">
     <h1 class="text-2xl font-bold mb-4">動画一覧</h1>
 
+    <div class="mb-6">
+        <a href="{{ route('videos.create') }}"
+        class="inline-block border-2 border-emerald-600 text-emerald-600 font-semibold text-lg py-3 px-6 rounded hover:bg-emerald-600 hover:text-white transition duration-200">
+        ➕ 動画を投稿する
+        </a>
+    </div>
     @if(session('success'))
         <div class="bg-green-100 text-green-700 p-3 rounded mb-4">
             {{ session('success') }}

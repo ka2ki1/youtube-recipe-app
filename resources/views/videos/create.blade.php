@@ -43,6 +43,18 @@
                                class="w-full border-gray-300 rounded p-2 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                     </div>
 
+
+                    <label for="category_id" class="block mb-1 font-semibold text-gray-700">
+                        カテゴリー
+                    </label>
+                    <select name="category_id" id="category_id" class="w-full border-gray-300 rounded">
+                        <option value="">選択してください</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+
+
                     <div class="mb-4">
                         <label class="inline-flex items-center">
                             <input type="checkbox" name="is_public" value="1" checked
@@ -51,10 +63,19 @@
                         </label>
                     </div>
 
-                    <button type="submit"
-    class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-200">
-    投稿する
-</button>
+                    <div class="mt-6 flex justify-between items-center">
+                        <!-- 投稿するボタン（左側） -->
+                        <button type="submit"
+                            class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-200">
+                            投稿する
+                        </button>
+
+                        <!-- 一覧に戻るボタン（右側） -->
+                        <a href="{{ route('videos.index') }}"
+                           class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg shadow-md transition duration-200">
+                            ⬅️ 一覧に戻る
+                        </a>
+                    </div>
                 </form>
             </div>
             {{-- ここまで “外枠” --}}

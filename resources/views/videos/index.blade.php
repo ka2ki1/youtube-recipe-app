@@ -4,6 +4,23 @@
 <div class="container mx-auto px-4 py-6">
     <h1 class="text-2xl font-bold mb-4">動画一覧</h1>
 
+     {{-- ここにカテゴリー一覧表示を入れる --}}
+     <div class="mb-6">
+        <span class="font-semibold mr-2">カテゴリー:</span>
+        <a href="{{ route('videos.index') }}"
+           class="inline-block px-3 py-1 border border-gray-400 rounded-full text-sm mr-2 mb-2
+                  {{ request('category_id') ? 'bg-white text-gray-600' : 'bg-blue-500 text-white' }}">
+            すべて
+        </a>
+        @foreach ($categories as $category)
+            <a href="{{ route('videos.index', ['category_id' => $category->id]) }}"
+               class="inline-block px-3 py-1 border border-gray-400 rounded-full text-sm mr-2 mb-2
+                      {{ request('category_id') == $category->id ? 'bg-blue-500 text-white' : 'bg-white text-gray-600' }}">
+                {{ $category->name }}
+            </a>
+        @endforeach
+    </div>
+
     <div class="mb-6">
         <a href="{{ route('videos.create') }}"
         class="inline-block border-2 border-emerald-600 text-emerald-600 font-semibold text-lg py-3 px-6 rounded hover:bg-emerald-600 hover:text-white transition duration-200">

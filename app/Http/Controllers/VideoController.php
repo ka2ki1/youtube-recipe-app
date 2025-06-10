@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Video;
+use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\VideoRequest;
 
@@ -15,11 +16,22 @@ class VideoController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $videos = Video::latest()->paginate(5);
+        $categoryId = $request->input('category_id'); // クエリパラメータから category_id を取得
 
-        return view('videos.index',compact('videos'));
+        $query = Video::query();
+
+        // カテゴリIDが指定されていれば絞り込む
+        if ($categoryId) {
+            $query->where('category_id', $categoryId);
+        }
+
+        $videos = $query->latest()->paginate(5); // 新着順にページネーション
+
+        $categories = Category::all(); // カテゴリ一覧取得（フィルター表示用）
+
+        return view('videos.index', compact('categories', 'videos'));
     }
 
     /**
@@ -27,7 +39,9 @@ class VideoController extends Controller
      */
     public function create()
     {
-        return view('videos.create');
+        $categories = Category::all();
+
+        return view('videos.create', compact('categories'));
     }
 
     /**
@@ -35,13 +49,14 @@ class VideoController extends Controller
      */
     public function store(VideoRequest $request)
     {
-        dd('store method');
+        // dd('store method');
 
         //動画レコード作成
         $video = new Video();
         $video->user_id = Auth::id();
         $video->title = $request->title;
         $video->description = $request->description;
+        $video->category_id = $request->category_id; // ← 追加
         $video->youtube_url = $request->youtube_url;
         $video->save();
 

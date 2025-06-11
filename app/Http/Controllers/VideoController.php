@@ -67,6 +67,7 @@ class VideoController extends Controller
      * Display the specified resource.
      */
     public function show(Video $video)
+
     {
         return view('videos.show',compact('video'));
     }
@@ -76,7 +77,8 @@ class VideoController extends Controller
      */
     public function edit(Video $video)
     {
-        return view('videos.edit',compact('video'));
+        $categories = Category::all(); // カテゴリ一覧を取得
+        return view('videos.edit', compact('video', 'categories'));
     }
 
     /**

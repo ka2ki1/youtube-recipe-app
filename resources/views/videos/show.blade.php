@@ -31,6 +31,7 @@
                 <label class="block text-sm font-bold mb-1">YouTube URL</label>
                 <div class="p-2 border rounded bg-gray-100">{{ $video->youtube_url }}</div>
             </div>
+            
 
             <div class="mb-4">
                 <label class="block text-sm font-bold mb-1">公開状態</label>

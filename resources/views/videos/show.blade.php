@@ -31,7 +31,7 @@
                 <label class="block text-sm font-bold mb-1">YouTube URL</label>
                 <div class="p-2 border rounded bg-gray-100">{{ $video->youtube_url }}</div>
             </div>
-            
+
 
             <div class="mb-4">
                 <label class="block text-sm font-bold mb-1">公開状態</label>
@@ -44,6 +44,13 @@
                 <label class="block text-sm font-bold mb-1">投稿日時</label>
                 <div class="p-2 border rounded bg-gray-100">
                     {{ $video->created_at->format('Y年m月d日 H:i') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-bold mb-1">カテゴリー</label>
+                <div class="p-2 border rounded bg-gray-100 inline-block">
+                    {{ $video->category->name ?? '未分類' }}
                 </div>
             </div>
 
